@@ -1,0 +1,63 @@
+import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
+
+export async function POST(request: Request) {
+  try {
+    let body: Record<string, string>;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
+    }
+
+    const { name, email, message } = body;
+
+    if (!name?.trim() || !email?.trim() || !message?.trim()) {
+      return NextResponse.json({ error: "All fields are required." }, { status: 400 });
+    }
+
+    const user = process.env.GMAIL_USER;
+    const pass = process.env.GMAIL_APP_PASSWORD;
+
+    if (!user || !pass) {
+      return NextResponse.json(
+        { error: "Email service not configured. Please reach out directly at guptasankalp2004@gmail.com" },
+        { status: 503 }
+      );
+    }
+
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: { user, pass },
+    });
+
+    await transporter.sendMail({
+      from: `"Portfolio Contact" <${user}>`,
+      to: user,
+      replyTo: email,
+      subject: `New freelance inquiry from ${name}`,
+      html: `
+        <div style="font-family:sans-serif;max-width:560px;margin:0 auto;background:#111;color:#fff;border-radius:12px;overflow:hidden;">
+          <div style="background:#3B82F6;padding:20px 28px;">
+            <h2 style="margin:0;font-size:18px;font-weight:600;">New Portfolio Message</h2>
+          </div>
+          <div style="padding:28px;">
+            <p style="margin:0 0 6px;color:#A1A1AA;font-size:12px;text-transform:uppercase;letter-spacing:.08em;">From</p>
+            <p style="margin:0 0 20px;font-size:15px;font-weight:500;">${name} &lt;${email}&gt;</p>
+            <p style="margin:0 0 6px;color:#A1A1AA;font-size:12px;text-transform:uppercase;letter-spacing:.08em;">Message</p>
+            <p style="margin:0;font-size:15px;line-height:1.7;white-space:pre-wrap;">${message}</p>
+          </div>
+          <div style="padding:16px 28px;border-top:1px solid #222;color:#555;font-size:12px;">
+            Sent via sankalpgupta.dev portfolio contact form
+          </div>
+        </div>
+      `,
+    });
+
+    return NextResponse.json({ success: true });
+  } catch (err: unknown) {
+    const message =
+      err instanceof Error ? err.message : "Unexpected server error.";
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
+}

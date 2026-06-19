@@ -1,7 +1,13 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --yes)"
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --yes)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(node -e \"const l = require\\('/Users/sankalpgupta/Desktop/ME/portfolio/node_modules/lucide-react'\\); const keys = Object.keys\\(l\\); console.log\\(keys.filter\\(k => /github|linked|git|fork|check/i.test\\(k\\)\\).join\\('\\\\n'\\)\\);\")",
+      "Bash(node -e \"const l = require\\('/Users/sankalpgupta/Desktop/ME/portfolio/node_modules/lucide-react'\\); const keys = Object.keys\\(l\\); console.log\\(keys.filter\\(k => /^[A-Z]/.test\\(k\\) && !k.endsWith\\('Icon'\\) && !k.startsWith\\('Lucide'\\)\\).slice\\(0,30\\).join\\(', '\\)\\); console.log\\('---'\\); console.log\\(keys.filter\\(k => /social|brand|link|extern/i.test\\(k\\) && /^[A-Z]/.test\\(k\\) && !k.endsWith\\('Icon'\\)\\).join\\('\\\\n'\\)\\);\")",
+      "Bash(node -e \"const l = require\\('/Users/sankalpgupta/Desktop/ME/portfolio/node_modules/lucide-react'\\); console.log\\('GitFork:', !!l.GitFork\\); console.log\\('Star:', !!l.Star\\); console.log\\('CheckCircle2:', !!l.CheckCircle2\\);\")",
+      "Bash(curl -s http://localhost:3456)"
     ]
   }
 }
