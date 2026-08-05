@@ -109,7 +109,7 @@ export function Hero() {
               </motion.button>
 
               <motion.a
-                href="/resume.pdf"
+                href="/backend.pdf"
                 download
                 className="px-6 py-3 bg-[#111111] hover:bg-[#1a1a1a] text-white rounded-xl text-sm font-semibold border border-[#222222] hover:border-[#333333] transition-colors flex items-center gap-2"
                 whileHover={{ scale: 1.02 }}
