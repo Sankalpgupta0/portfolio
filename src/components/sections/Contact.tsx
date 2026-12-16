@@ -3,7 +3,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Send, CheckCircle2 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
-import { GITHUB_URL, EMAIL, LINKEDIN_URL } from "@/lib/constants";
+import { GITHUB_URL, EMAIL, LINKEDIN_URL, RESUME_PATH } from "@/lib/constants";
 
 export function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -85,7 +85,7 @@ export function Contact() {
             <span className="accent-gradient-text">Great Together</span>
           </h2>
           <p className="text-[#A1A1AA] max-w-xl mx-auto">
-            Available for freelance projects — web apps, backend systems, SaaS products, and API integrations. Let&apos;s talk about what you need built.
+            Open to full-time software engineering roles (SDE / full-stack / backend). Recruiters and hiring managers, feel free to reach out.
           </p>
         </motion.div>
 
@@ -130,8 +130,8 @@ export function Contact() {
 
             {/* Resume download */}
             <a
-              href="/resume.pdf"
-              download
+              href={RESUME_PATH}
+              download="Sankalp_Gupta_Resume.pdf"
               className="flex items-center justify-center gap-2 w-full py-3 text-sm font-semibold bg-[#3B82F6] hover:bg-[#2563EB] text-white rounded-xl transition-colors"
             >
               Download Resume

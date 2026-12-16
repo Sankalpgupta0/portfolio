@@ -1,6 +1,17 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function POST(request: Request) {
   try {
     let body: Record<string, string>;
@@ -10,10 +21,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
     }
 
-    const { name, email, message } = body;
+    const name = typeof body.name === "string" ? body.name.trim() : "";
+    const email = typeof body.email === "string" ? body.email.trim() : "";
+    const message = typeof body.message === "string" ? body.message.trim() : "";
 
-    if (!name?.trim() || !email?.trim() || !message?.trim()) {
+    if (!name || !email || !message) {
       return NextResponse.json({ error: "All fields are required." }, { status: 400 });
+    }
+
+    if (!EMAIL_RE.test(email) || name.length > 200 || message.length > 5000) {
+      return NextResponse.json({ error: "Please check your name, email and message." }, { status: 400 });
     }
 
     const user = process.env.GMAIL_USER;
@@ -35,7 +52,7 @@ export async function POST(request: Request) {
       from: `"Portfolio Contact" <${user}>`,
       to: user,
       replyTo: email,
-      subject: `New freelance inquiry from ${name}`,
+      subject: `New portfolio message from ${name.replace(/[\r\n]+/g, " ")}`,
       html: `
         <div style="font-family:sans-serif;max-width:560px;margin:0 auto;background:#111;color:#fff;border-radius:12px;overflow:hidden;">
           <div style="background:#3B82F6;padding:20px 28px;">
@@ -43,12 +60,12 @@ export async function POST(request: Request) {
           </div>
           <div style="padding:28px;">
             <p style="margin:0 0 6px;color:#A1A1AA;font-size:12px;text-transform:uppercase;letter-spacing:.08em;">From</p>
-            <p style="margin:0 0 20px;font-size:15px;font-weight:500;">${name} &lt;${email}&gt;</p>
+            <p style="margin:0 0 20px;font-size:15px;font-weight:500;">${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;</p>
             <p style="margin:0 0 6px;color:#A1A1AA;font-size:12px;text-transform:uppercase;letter-spacing:.08em;">Message</p>
-            <p style="margin:0;font-size:15px;line-height:1.7;white-space:pre-wrap;">${message}</p>
+            <p style="margin:0;font-size:15px;line-height:1.7;white-space:pre-wrap;">${escapeHtml(message)}</p>
           </div>
           <div style="padding:16px 28px;border-top:1px solid #222;color:#555;font-size:12px;">
-            Sent via sankalpgupta.dev portfolio contact form
+            Sent via sankalpgupta0.vercel.app portfolio contact form
           </div>
         </div>
       `,

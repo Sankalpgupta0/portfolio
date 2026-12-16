@@ -8,12 +8,12 @@ import { Badge } from "@/components/ui/badge";
 const focus = [
   "Scalable Backend Systems",
   "SaaS Architecture",
-  "NestJS & Node.js",
+  "Node.js, Express & NestJS",
+  "TypeScript & React",
   "PostgreSQL & Redis",
   "Cloud Infrastructure",
   "Real-time Applications",
   "Data Engineering",
-  "Freelance Projects",
 ];
 
 const floatingBadges = [
@@ -73,7 +73,6 @@ function ProfilePhoto() {
                 SG
               </span>
             </div>
-            <p className="text-xs text-[#555] font-mono">Drop photo.jpg in /public</p>
           </div>
         )}
       </div>
@@ -107,7 +106,7 @@ function ProfilePhoto() {
       {/* Status dot */}
       <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-[#111111] border border-[#222222] rounded-full px-3 py-1 z-10">
         <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
-        <span className="text-xs text-[#10B981] font-mono">Available for freelance</span>
+        <span className="text-xs text-[#10B981] font-mono">Open to SDE roles</span>
       </div>
     </div>
   );
@@ -155,8 +154,8 @@ export function About() {
             {/* Quick identity chips */}
             <div className="flex flex-wrap gap-2">
               {[
-                { icon: Briefcase, label: "Data Engineer @ Nagarro", color: "#F59E0B" },
-                { icon: Code2, label: "CTO @ Koshpal", color: "#8B5CF6" },
+                { icon: Briefcase, label: "Full-Stack Engineer", color: "#F59E0B" },
+                { icon: Code2, label: "Node.js · TypeScript · React", color: "#8B5CF6" },
                 { icon: MapPin, label: "India", color: "#10B981" },
               ].map((chip) => (
                 <div
@@ -179,20 +178,21 @@ export function About() {
               <p className="text-[#A1A1AA] leading-relaxed text-lg">
                 I&apos;m{" "}
                 <span className="text-white font-semibold">Sankalp Gupta</span> — a software
-                engineer, startup co-founder, and freelance builder.
+                engineer who builds full-stack web applications, REST APIs and the
+                infrastructure they run on.
               </p>
               <p className="text-[#A1A1AA] leading-relaxed">
-                I work full-time as a{" "}
-                <span className="text-white font-medium">Data Engineer at Nagarro</span> and
-                run{" "}
-                <span className="text-[#8B5CF6] font-medium">Koshpal</span> as CTO &amp;
-                Co-Founder. Outside those, I take on freelance projects where I can ship
-                something real.
+                At{" "}
+                <span className="text-[#8B5CF6] font-medium">Koshpal</span> I owned a
+                multi-tenant SaaS backend end to end, from architecture and API design to
+                Linux/Docker deployment and production debugging. At{" "}
+                <span className="text-white font-medium">Nagarro</span> I built Python/FastAPI
+                services and SQL/Databricks data pipelines.
               </p>
               <p className="text-[#A1A1AA] leading-relaxed">
                 I specialize in{" "}
                 <span className="text-white font-medium">
-                  NestJS, PostgreSQL, React, Redis
+                  Node.js, TypeScript, NestJS, React, PostgreSQL and Redis
                 </span>
                 , and cloud infrastructure — systems that handle real users, real load, and
                 real business logic.

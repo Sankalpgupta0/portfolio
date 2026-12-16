@@ -4,16 +4,13 @@ import { Building2, Calendar, ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 const koshpalResponsibilities = [
-  "Designed SaaS architecture for multi-portal financial wellness platform",
-  "Built scalable NestJS backend with modular architecture",
-  "Developed Employee, HR, Coach, and Admin portals",
-  "Integrated PostgreSQL, Redis, Prisma ORM, and BullMQ job queues",
-  "Managed VPS deployments with PM2, Nginx, and production infrastructure",
-  "Built SMS transaction synchronization pipelines",
-  "Led technical architecture decisions and product roadmap",
+  "Built 80+ REST APIs in Node.js/TypeScript for a multi-tenant SaaS platform covering authentication, financial insights, consultation scheduling and admin workflows",
+  "Designed a multi-tenant RBAC architecture serving Employee, HR, Coach and Admin portals from one shared, modular backend with JWT authentication and role-based authorization",
+  "Reduced onboarding latency by moving bulk employee imports to asynchronous processing with BullMQ and Redis",
+  "Owned the production backend on Linux with Docker, PM2, Nginx, PostgreSQL and Redis, handling SSL, environment configuration, logging and production debugging",
 ];
 
-const koshpalTech = ["NestJS", "PostgreSQL", "Redis", "Prisma", "BullMQ", "React", "TypeScript", "Nginx", "PM2"];
+const koshpalTech = ["Node.js", "TypeScript", "NestJS", "Prisma", "PostgreSQL", "Redis", "BullMQ", "Docker", "Nginx", "PM2"];
 
 const internResponsibilities = [
   "Built and deployed a trading insights web app with real-time indices and crypto candle updates, enabling 1000+ concurrent users",
@@ -23,7 +20,13 @@ const internResponsibilities = [
 
 const internTech = ["React", "Node.js", "Azure", "CI/CD", "Git"];
 
-const nagarroTech = ["Python", "SQL", "Databricks", "Spark", "Azure Data Factory", "Git"];
+const nagarroResponsibilities = [
+  "Developed and optimized production backend APIs in Python/FastAPI and REST services for SupplyView.ai and PowerBridge, supporting scalable application and data workflows",
+  "Optimized API logic and SQL queries to improve response times and cut unnecessary processing overhead",
+  "Built data pipelines for ingestion, transformation and validation using Databricks and SQL, improving data quality and consistency for downstream applications",
+];
+
+const nagarroTech = ["Python", "FastAPI", "REST APIs", "SQL", "Databricks", "Spark", "Azure Data Factory", "Git"];
 
 export function Experience() {
   return (
@@ -69,21 +72,32 @@ export function Experience() {
                       Nagarro
                     </h3>
                     <p className="text-[#F59E0B] font-medium text-sm mt-0.5">
-                      Data Engineer
+                      Associate Engineer Trainee
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 text-sm text-[#A1A1AA]">
                   <Calendar size={14} />
-                  <span className="font-mono">2026 — Present</span>
-                  <Badge variant="amber">Trainee</Badge>
+                  <span className="font-mono">Jan 2026 — Sep 2026</span>
+                  <Badge variant="amber">Full-time</Badge>
                 </div>
               </div>
 
-              <p className="text-[#A1A1AA] mb-6 leading-relaxed">
-                Working as a full-time Data Engineer at Nagarro, a global technology services company,
-                contributing to client-facing product engineering and software delivery.
-              </p>
+              <ul className="space-y-2.5 mb-6">
+                {nagarroResponsibilities.map((item, i) => (
+                  <motion.li
+                    key={i}
+                    className="flex items-start gap-2 text-sm text-[#A1A1AA]"
+                    initial={{ opacity: 0, x: -10 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.05 }}
+                  >
+                    <ChevronRight size={14} className="text-[#F59E0B] mt-0.5 shrink-0" />
+                    <span>{item}</span>
+                  </motion.li>
+                ))}
+              </ul>
 
               <div className="flex flex-wrap gap-2">
                 {nagarroTech.map((t) => (
@@ -118,23 +132,23 @@ export function Experience() {
                       Koshpal
                     </h3>
                     <p className="text-[#3B82F6] font-medium text-sm mt-0.5">
-                      CTO &amp; Co-Founder
+                      Full Stack Developer
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 text-sm text-[#A1A1AA]">
                   <Calendar size={14} />
-                  <span className="font-mono">2025 — Present</span>
-                  <Badge variant="green">Active</Badge>
+                  <span className="font-mono">Jul 2025 — Dec 2025</span>
+                  <Badge variant="green">Full-time</Badge>
                 </div>
               </div>
 
               {/* Description */}
               <p className="text-[#A1A1AA] mb-6 leading-relaxed">
-                Leading technical direction and engineering at Koshpal — a financial wellness
-                SaaS platform built to help organizations improve employee financial health
-                through transaction insights, coaching, and analytics.
+                Built and owned the backend of Koshpal, a multi-tenant financial wellness SaaS
+                platform that helps organizations improve employee financial health through
+                transaction insights, coaching and analytics.
               </p>
 
               {/* Responsibilities */}
@@ -214,6 +228,25 @@ export function Experience() {
                 ))}
               </ul>
 
+              <div className="flex flex-wrap gap-4 mb-6 text-sm">
+                <a
+                  href="https://drive.google.com/file/d/1K_iakVAX5egD0KLI5PKYLujqLiJ-UPMx/view?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#10B981] hover:underline"
+                >
+                  Letter of Recommendation ↗
+                </a>
+                <a
+                  href="https://drive.google.com/file/d/1A5hiBRSe-U_jR9YH0fQC_Ih6OWG_Eatq/view?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#10B981] hover:underline"
+                >
+                  Certificate ↗
+                </a>
+              </div>
+
               <div className="flex flex-wrap gap-2">
                 {internTech.map((t) => (
                   <Badge key={t} variant="green">
@@ -241,9 +274,11 @@ export function Experience() {
                     <span className="text-[#8B5CF6] font-bold text-sm font-mono">BTech</span>
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-white">Bachelor of Technology</h3>
+                    <h3 className="text-xl font-bold text-white">
+                      The LNM Institute of Information Technology, Jaipur
+                    </h3>
                     <p className="text-[#8B5CF6] font-medium text-sm mt-0.5">
-                      Computer Science & Engineering
+                      B.Tech in Communication and Computer Engineering
                     </p>
                   </div>
                 </div>

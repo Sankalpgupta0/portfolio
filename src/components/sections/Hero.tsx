@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowDown, Download, Mail, ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/components/ui/icons";
 import { Badge } from "@/components/ui/badge";
-import { GITHUB_URL, EMAIL } from "@/lib/constants";
+import { GITHUB_URL, EMAIL, RESUME_PATH } from "@/lib/constants";
 import { TechOrbit } from "@/components/effects/TechOrbit";
 
 const fadeUp = {
@@ -42,10 +42,10 @@ export function Hero() {
             >
               <Badge variant="green">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
-                Available for Freelance
+                Open to SDE roles
               </Badge>
-              <Badge variant="blue">SWE @ Nagarro</Badge>
-              <Badge variant="purple">CTO @ Koshpal</Badge>
+              <Badge variant="blue">Full-Stack Engineer</Badge>
+              <Badge variant="purple">Node.js · TypeScript · React</Badge>
             </motion.div>
 
             {/* Headline */}
@@ -73,7 +73,9 @@ export function Hero() {
                 animate="show"
                 className="text-lg text-[#A1A1AA] max-w-xl leading-relaxed"
               >
-                Data Engineer at Nagarro, Co-Founder &amp; CTO at Koshpal. I build production-grade full-stack and backend systems — available for freelance projects.
+                Full-stack software engineer with ~1.5 years of production experience building
+                REST APIs, databases and web apps with Node.js, TypeScript, Express/NestJS and
+                React. Previously at Nagarro and Koshpal.
               </motion.p>
             </div>
 
@@ -85,9 +87,9 @@ export function Hero() {
               animate="show"
               className="flex flex-wrap gap-2"
             >
-              <Badge variant="default">B.Tech Computer Science</Badge>
-              <Badge variant="default">Software Engineer @ Nagarro</Badge>
-              <Badge variant="default">Startup Co-Founder</Badge>
+              <Badge variant="default">B.Tech, LNMIIT</Badge>
+              <Badge variant="default">Ex-Nagarro</Badge>
+              <Badge variant="default">80+ production APIs</Badge>
             </motion.div>
 
             {/* CTAs */}
@@ -109,8 +111,8 @@ export function Hero() {
               </motion.button>
 
               <motion.a
-                href="/backend.pdf"
-                download
+                href={RESUME_PATH}
+                download="Sankalp_Gupta_Resume.pdf"
                 className="px-6 py-3 bg-[#111111] hover:bg-[#1a1a1a] text-white rounded-xl text-sm font-semibold border border-[#222222] hover:border-[#333333] transition-colors flex items-center gap-2"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
