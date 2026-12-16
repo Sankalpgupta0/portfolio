@@ -2,6 +2,8 @@ export const GITHUB_USERNAME = "Sankalpgupta0";
 export const GITHUB_URL = "https://github.com/Sankalpgupta0";
 export const EMAIL = "guptasankalp2004@gmail.com";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/sankalp-gupta-0b8530270/";
+export const SITE_URL = "https://sankalpgupta0.vercel.app";
+export const RESUME_PATH = "/resume.pdf";
 
 export const NAV_LINKS = [
   { label: "About", href: "#about" },
@@ -13,7 +15,7 @@ export const NAV_LINKS = [
 
 export const STATS = [
   { value: 10, suffix: "+", label: "Projects Built" },
-  { value: 3, suffix: "+", label: "Years of Experience" },
+  { value: 1, suffix: "+", label: "Years in Production" },
   { value: 4, suffix: "", label: "Production Apps" },
   { value: 100, suffix: "+", label: "GitHub Commits" },
 ];
@@ -32,6 +34,7 @@ export const SKILLS = {
     { name: "Express.js", level: 88 },
     { name: "REST APIs", level: 92 },
     { name: "JWT Auth", level: 85 },
+    { name: "Python / FastAPI", level: 78 },
   ],
   Database: [
     { name: "PostgreSQL", level: 87 },
@@ -43,6 +46,8 @@ export const SKILLS = {
     { name: "Docker", level: 78 },
     { name: "PM2", level: 82 },
     { name: "Nginx", level: 75 },
+    { name: "AWS", level: 70 },
+    { name: "Azure", level: 72 },
     { name: "DigitalOcean", level: 80 },
     { name: "Vercel", level: 88 },
   ],
@@ -75,30 +80,30 @@ export const PROJECTS = [
     ],
     tech: ["NestJS", "Prisma", "PostgreSQL", "Redis", "BullMQ", "React", "TypeScript"],
     highlight: "Multi-portal SaaS with BullMQ queue processing",
-    github: "https://github.com/Sankalpgupta0",
+    github: "https://github.com/Sankalpgupta0/Koshpal_backend",
     demo: null,
     color: "#3B82F6",
     featured: true,
   },
   {
     id: 2,
-    title: "Video Hosting Platform",
-    subtitle: "Scalable Video Streaming",
+    title: "VideoTube",
+    subtitle: "Video Hosting Web & Mobile App",
     description:
-      "Scalable video-sharing platform supporting uploads, authentication, and content management with streaming architecture.",
+      "Full-stack video platform with uploads, streaming, authentication, subscriptions and comments across web and mobile clients.",
     longDescription:
-      "Full-featured video platform with chunked upload support, processing pipeline, and adaptive streaming capabilities.",
+      "Video hosting platform with Cloudinary uploads, JWT auth, real-time WebSocket notifications, and Redis caching with API rate limiting that cut video load time by 40%.",
     features: [
-      "Video uploads with progress tracking",
-      "JWT-based authentication system",
-      "Content management dashboard",
-      "Streaming architecture",
-      "User subscription system",
+      "Video uploads via Cloudinary with streaming playback",
+      "JWT-based authentication",
+      "Redis caching and API rate limiting (40% faster video loads)",
+      "Real-time WebSocket notifications",
+      "Likes, comments and subscriptions modules",
     ],
-    tech: ["React", "Node.js", "MongoDB", "Express"],
-    highlight: "Chunked video uploads with streaming",
+    tech: ["React", "React Native", "Node.js", "Express", "MongoDB", "Redis"],
+    highlight: "40% faster video loads with Redis caching",
     github: "https://github.com/Sankalpgupta0/Video-Tube",
-    demo: null,
+    demo: "https://video-hosting-website.vercel.app/",
     color: "#10B981",
     featured: true,
   },
@@ -150,13 +155,13 @@ export const PROJECTS = [
 
 export const ACHIEVEMENTS = [
   {
-    title: "CTO & Co-Founder",
-    description: "Led technical architecture and product strategy at Koshpal from inception to production.",
+    title: "80+ Production APIs",
+    description: "Built 80+ REST APIs in Node.js/TypeScript for Koshpal's multi-tenant SaaS platform.",
     icon: "building",
   },
   {
     title: "SaaS Architecture Design",
-    description: "Designed and implemented a multi-portal SaaS platform serving multiple user roles.",
+    description: "Designed multi-tenant RBAC serving Employee, HR, Coach and Admin portals from one modular backend.",
     icon: "layers",
   },
   {
@@ -176,7 +181,7 @@ export const ACHIEVEMENTS = [
   },
   {
     title: "Data Engineering",
-    description: "Worked with Azure Data Factory, PySpark, and Databricks for data pipeline engineering.",
+    description: "Built ingestion, transformation and validation pipelines with Databricks and SQL at Nagarro.",
     icon: "database",
   },
 ];

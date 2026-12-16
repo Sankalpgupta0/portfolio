@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { SITE_URL, GITHUB_URL, LINKEDIN_URL } from "@/lib/constants";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -9,47 +10,43 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Sankalp Gupta — Software Engineer & Backend Developer",
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
+  title: "Sankalp Gupta — Full-Stack Software Engineer",
   description:
-    "Full-Stack Developer, Backend Engineer, and Co-Founder building production-ready applications. CTO at Koshpal. Specializing in NestJS, PostgreSQL, React, and scalable SaaS architecture.",
+    "Full-stack software engineer with ~1.5 years of production experience building scalable web apps, REST APIs and databases with Node.js, TypeScript, Express/NestJS and React.",
   keywords: [
     "Sankalp Gupta",
     "Software Engineer",
     "Backend Engineer",
     "Full Stack Developer",
+    "SDE",
+    "Node.js",
+    "Express",
     "NestJS",
     "React",
     "TypeScript",
     "PostgreSQL",
-    "CTO",
-    "Startup Founder",
+    "REST APIs",
     "Koshpal",
+    "Nagarro",
   ],
   authors: [{ name: "Sankalp Gupta" }],
   creator: "Sankalp Gupta",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://sankalpgupta.dev",
-    title: "Sankalp Gupta — Software Engineer & Backend Developer",
+    url: "/",
+    title: "Sankalp Gupta — Full-Stack Software Engineer",
     description:
-      "Full-Stack Developer, Backend Engineer, and Co-Founder building production-ready applications.",
+      "Full-stack software engineer building REST APIs and web apps with Node.js, TypeScript, NestJS and React.",
     siteName: "Sankalp Gupta Portfolio",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Sankalp Gupta — Software Engineer",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sankalp Gupta — Software Engineer & Backend Developer",
+    title: "Sankalp Gupta — Full-Stack Software Engineer",
     description:
-      "Full-Stack Developer, Backend Engineer, and Co-Founder building production-ready applications.",
-    images: ["/og-image.png"],
+      "Full-stack software engineer building REST APIs and web apps with Node.js, TypeScript, NestJS and React.",
   },
   robots: {
     index: true,
@@ -84,14 +81,11 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Sankalp Gupta",
-              jobTitle: "Software Engineer",
-              description:
-                "Full-Stack Developer, Backend Engineer, AI Enthusiast, and Co-Founder",
-              url: "https://sankalpgupta.dev",
-              sameAs: [
-                "https://github.com/Sankalpgupta0",
-                "https://linkedin.com/in/sankalpgupta",
-              ],
+              jobTitle: "Full-Stack Software Engineer",
+              description: "Full-stack software engineer building REST APIs and web apps with Node.js, TypeScript, NestJS and React.",
+              url: SITE_URL,
+              alumniOf: "The LNM Institute of Information Technology",
+              sameAs: [GITHUB_URL, LINKEDIN_URL],
             }),
           }}
         />

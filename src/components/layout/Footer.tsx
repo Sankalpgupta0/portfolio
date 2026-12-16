@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import { Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
-import { GITHUB_URL, EMAIL, LINKEDIN_URL, NAV_LINKS } from "@/lib/constants";
+import { GITHUB_URL, EMAIL, LINKEDIN_URL, NAV_LINKS, RESUME_PATH } from "@/lib/constants";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -101,8 +101,8 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="/resume.pdf"
-                  download
+                  href={RESUME_PATH}
+                  download="Sankalp_Gupta_Resume.pdf"
                   className="text-sm text-[#3B82F6] hover:text-[#60A5FA] transition-colors"
                 >
                   Download Resume →
