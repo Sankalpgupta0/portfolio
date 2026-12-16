@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+// nodemailer needs the Node.js runtime (not Edge).
+export const runtime = "nodejs";
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function escapeHtml(value: string): string {
@@ -33,10 +36,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Please check your name, email and message." }, { status: 400 });
     }
 
-    const user = process.env.GMAIL_USER;
-    const pass = process.env.GMAIL_APP_PASSWORD;
+    const user = process.env.GMAIL_USER?.trim();
+    // Google shows app passwords as "abcd efgh ijkl mnop"; the spaces must be removed.
+    const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
 
     if (!user || !pass) {
+      console.error("[contact] GMAIL_USER or GMAIL_APP_PASSWORD is not set");
       return NextResponse.json(
         { error: "Email service not configured. Please reach out directly at guptasankalp2004@gmail.com" },
         { status: 503 }
@@ -73,8 +78,11 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true });
   } catch (err: unknown) {
-    const message =
-      err instanceof Error ? err.message : "Unexpected server error.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    // Log the real cause (e.g. Gmail "Invalid login") for Vercel logs, but don't leak it to visitors.
+    console.error("[contact] failed to send email:", err);
+    return NextResponse.json(
+      { error: "Couldn't send your message right now. Please email guptasankalp2004@gmail.com directly." },
+      { status: 500 }
+    );
   }
 }
