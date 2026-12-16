@@ -4,6 +4,7 @@ import { ExternalLink, ChevronRight, Star } from "lucide-react";
 import { GithubIcon } from "@/components/ui/icons";
 import { Badge } from "@/components/ui/badge";
 import { PROJECTS } from "@/lib/constants";
+import { SpotlightCard } from "@/components/effects/SpotlightCard";
 
 const BADGE_VARIANTS: Record<
   string,
@@ -59,7 +60,10 @@ export function Projects() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
             >
-              <div className="group bg-[#111111] border border-[#1a1a1a] rounded-2xl overflow-hidden hover:border-[#222222] transition-all duration-300 hover:shadow-xl hover:shadow-black/20">
+              <SpotlightCard
+                color={project.color}
+                className="group bg-[#111111] border border-[#1a1a1a] rounded-2xl overflow-hidden hover:border-[#2a2a2a] transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/40"
+              >
                 {/* Top accent bar */}
                 <div
                   className="h-1 w-full"
@@ -182,7 +186,7 @@ export function Projects() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </SpotlightCard>
             </motion.div>
           ))}
         </div>

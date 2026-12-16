@@ -5,6 +5,7 @@ import { GithubIcon } from "@/components/ui/icons";
 import { Badge } from "@/components/ui/badge";
 import { GITHUB_URL, EMAIL, RESUME_PATH } from "@/lib/constants";
 import { TechOrbit } from "@/components/effects/TechOrbit";
+import { TypingRoles } from "@/components/effects/TypingRoles";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -23,9 +24,18 @@ export function Hero() {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden grid-pattern">
       {/* Background glow */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#3B82F6]/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-[#8B5CF6]/5 rounded-full blur-3xl" />
+      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden>
+        <div className="aurora-blob w-[520px] h-[520px] -top-40 -left-32 bg-[#3B82F6]" />
+        <div
+          className="aurora-blob w-[420px] h-[420px] top-1/3 -right-24 bg-[#8B5CF6]"
+          style={{ animationDelay: "-6s" }}
+        />
+        <div
+          className="aurora-blob w-[360px] h-[360px] -bottom-40 left-1/3 bg-[#10B981] opacity-20"
+          style={{ animationDelay: "-12s" }}
+        />
+        {/* fade the grid out towards the edges */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#0A0A0A_80%)]" />
       </div>
 
       <div className="relative max-w-7xl mx-auto px-6 pt-28 pb-16 w-full">
@@ -50,20 +60,28 @@ export function Hero() {
 
             {/* Headline */}
             <div className="space-y-4">
-              <motion.h1
+              <motion.p
                 variants={fadeUp}
                 custom={1}
                 initial="hidden"
                 animate="show"
+                className="text-base sm:text-lg text-[#A1A1AA]"
+              >
+                Hi, I&apos;m <span className="text-white font-semibold">Sankalp Gupta</span>{" "}
+                <span className="text-[#555]">—</span> <TypingRoles />
+              </motion.p>
+              <motion.h1
+                variants={fadeUp}
+                custom={1.5}
+                initial="hidden"
+                animate="show"
                 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05]"
               >
-                Building{" "}
-                <span className="accent-gradient-text">scalable</span>
+                I build <span className="hero-gradient-text">scalable</span>
                 <br />
-                products &amp;{" "}
-                <span className="gradient-text">backend</span>
+                <span className="gradient-text">APIs &amp; web apps</span>
                 <br />
-                systems.
+                that ship.
               </motion.h1>
 
               <motion.p
@@ -128,7 +146,7 @@ export function Hero() {
                 whileTap={{ scale: 0.98 }}
               >
                 <Mail size={14} />
-                Hire Me
+                Get in touch
               </motion.button>
             </motion.div>
 

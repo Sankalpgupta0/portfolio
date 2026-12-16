@@ -14,10 +14,10 @@ export const NAV_LINKS = [
 ];
 
 export const STATS = [
-  { value: 10, suffix: "+", label: "Projects Built" },
-  { value: 1, suffix: "+", label: "Years in Production" },
-  { value: 4, suffix: "", label: "Production Apps" },
-  { value: 100, suffix: "+", label: "GitHub Commits" },
+  { value: 80, suffix: "+", label: "REST APIs shipped to production" },
+  { value: 1000, suffix: "+", label: "Concurrent users supported" },
+  { value: 40, suffix: "%", label: "Faster video loads via Redis" },
+  { value: 3, suffix: "", label: "Engineering roles" },
 ];
 
 export const SKILLS = {
