@@ -1,6 +1,7 @@
 "use client";
 import { LoadingScreen } from "@/components/effects/LoadingScreen";
 import { CustomCursor } from "@/components/effects/CustomCursor";
+import { ScrollProgress } from "@/components/effects/ScrollProgress";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
@@ -19,6 +20,7 @@ export default function Home() {
     <>
       <LoadingScreen />
       <CustomCursor />
+      <ScrollProgress />
       <div className="min-h-screen bg-[#0A0A0A] text-white">
         <Navbar />
         <main>

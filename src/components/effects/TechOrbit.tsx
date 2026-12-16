@@ -1,13 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
 
-const CORE = [
-  { label: "NestJS", color: "#E0234E" },
-  { label: "PostgreSQL", color: "#336791" },
-  { label: "Redis", color: "#DC382D" },
-  { label: "React", color: "#61DAFB" },
-];
-
 const ORBIT1 = [
   { label: "TypeScript", color: "#3178C6", angle: 0 },
   { label: "Node.js", color: "#339933", angle: 90 },
@@ -22,71 +15,12 @@ const ORBIT2 = [
   { label: "MongoDB", color: "#47A248", angle: 315 },
 ];
 
-function OrbitDot({
-  label,
-  color,
-  angle,
-  radius,
-  duration,
-  clockwise = true,
-}: {
-  label: string;
-  color: string;
-  angle: number;
-  radius: number;
-  duration: number;
-  clockwise?: boolean;
-}) {
-  return (
-    <motion.div
-      className="absolute top-1/2 left-1/2"
-      style={{ width: 0, height: 0 }}
-      animate={{ rotate: clockwise ? 360 : -360 }}
-      transition={{ duration, repeat: Infinity, ease: "linear" }}
-    >
-      <motion.div
-        style={{
-          position: "absolute",
-          left: `${radius}px`,
-          top: 0,
-          transform: `rotate(${angle}deg) translateX(${radius}px) translateY(-50%) rotate(-${angle}deg)`,
-        }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5 }}
-      >
-        <motion.div
-          className="relative flex items-center justify-center"
-          style={{ rotate: clockwise ? -360 : 360 }}
-          animate={{ rotate: clockwise ? -360 : 360 }}
-          transition={{ duration, repeat: Infinity, ease: "linear" }}
-        >
-          <div
-            className="w-8 h-8 rounded-lg border flex items-center justify-center"
-            style={{
-              backgroundColor: `${color}15`,
-              borderColor: `${color}40`,
-            }}
-          >
-            <span
-              className="text-[8px] font-mono font-bold leading-none text-center"
-              style={{ color }}
-            >
-              {label.slice(0, 4)}
-            </span>
-          </div>
-        </motion.div>
-      </motion.div>
-    </motion.div>
-  );
-}
-
 export function TechOrbit() {
   return (
     <div className="relative w-[480px] h-[480px]">
       {/* Orbit rings */}
       <div className="absolute inset-0 flex items-center justify-center">
-        <div className="w-72 h-72 rounded-full border border-[#222222]" />
+        <div className="w-[340px] h-[340px] rounded-full border border-dashed border-[#262626]" />
       </div>
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="w-44 h-44 rounded-full border border-[#333333]" />
@@ -99,7 +33,7 @@ export function TechOrbit() {
           animate={{ boxShadow: ["0 0 20px rgba(59,130,246,0.1)", "0 0 40px rgba(59,130,246,0.2)", "0 0 20px rgba(59,130,246,0.1)"] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         >
-          <span className="text-2xl font-bold text-[#3B82F6] font-mono">SG</span>
+          <span className="text-2xl font-bold font-mono hero-gradient-text">SG</span>
           <motion.div
             className="absolute inset-0 rounded-2xl border border-[#3B82F6]/20"
             animate={{ scale: [1, 1.15, 1], opacity: [0.5, 0, 0.5] }}
@@ -121,7 +55,7 @@ export function TechOrbit() {
             style={{ transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))` }}
           >
             <motion.div
-              className="w-10 h-10 rounded-xl border flex items-center justify-center"
+              className="px-2.5 h-8 rounded-lg border flex items-center justify-center backdrop-blur-sm whitespace-nowrap"
               style={{
                 backgroundColor: `${dot.color}15`,
                 borderColor: `${dot.color}40`,
@@ -130,8 +64,8 @@ export function TechOrbit() {
               animate={{ y: [0, -3, 0] }}
               transition={{ duration: 2 + dot.angle * 0.01, repeat: Infinity, delay: dot.angle * 0.01 }}
             >
-              <span className="text-[9px] font-mono font-bold" style={{ color: dot.color }}>
-                {dot.label.slice(0, 4)}
+              <span className="text-[10px] font-mono font-semibold" style={{ color: dot.color === "#2D3748" ? "#A1A1AA" : dot.color }}>
+                {dot.label}
               </span>
             </motion.div>
           </div>
@@ -141,7 +75,7 @@ export function TechOrbit() {
       {/* Outer orbit dots (orbit 2) */}
       {ORBIT2.map((dot) => {
         const rad = (dot.angle * Math.PI) / 180;
-        const r = 144;
+        const r = 170;
         const x = Math.cos(rad) * r;
         const y = Math.sin(rad) * r;
         return (
@@ -151,7 +85,7 @@ export function TechOrbit() {
             style={{ transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))` }}
           >
             <motion.div
-              className="w-12 h-12 rounded-xl border flex flex-col items-center justify-center gap-0.5"
+              className="px-3 h-9 rounded-xl border flex items-center justify-center backdrop-blur-sm whitespace-nowrap"
               style={{
                 backgroundColor: `${dot.color === "#FFFFFF" ? "#FFFFFF" : dot.color}10`,
                 borderColor: `${dot.color === "#FFFFFF" ? "#FFFFFF" : dot.color}25`,
@@ -161,10 +95,10 @@ export function TechOrbit() {
               transition={{ duration: 2.5 + dot.angle * 0.005, repeat: Infinity, delay: dot.angle * 0.008 }}
             >
               <span
-                className="text-[8px] font-mono font-bold leading-none"
+                className="text-[11px] font-mono font-semibold leading-none"
                 style={{ color: dot.color === "#FFFFFF" ? "#E4E4E7" : dot.color }}
               >
-                {dot.label.slice(0, 5)}
+                {dot.label}
               </span>
             </motion.div>
           </div>
@@ -177,7 +111,7 @@ export function TechOrbit() {
         animate={{ rotate: 360 }}
         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
       >
-        <div className="relative w-72 h-72">
+        <div className="relative w-[340px] h-[340px]">
           <div
             className="absolute top-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#3B82F6]"
             style={{ boxShadow: "0 0 8px #3B82F6" }}

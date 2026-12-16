@@ -1,18 +1,14 @@
 "use client";
 import { motion } from "framer-motion";
-import { Star, GitFork, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/components/ui/icons";
-import { Badge } from "@/components/ui/badge";
 import { GITHUB_URL, GITHUB_USERNAME } from "@/lib/constants";
 
-// Static GitHub data — replace with real API if desired
 const REPOS = [
   {
     name: "koshpal-backend",
     url: `https://github.com/Sankalpgupta0/Koshpal_backend`,
     description: "NestJS backend for the Koshpal financial wellness platform.",
-    stars: 0,
-    forks: 0,
     language: "TypeScript",
     color: "#3178C6",
   },
@@ -20,8 +16,6 @@ const REPOS = [
     name: "video-hosting-platform",
     url: `https://github.com/Sankalpgupta0/Video-Tube`,
     description: "Scalable video-sharing platform with uploads and streaming.",
-    stars: 2,
-    forks: 1,
     language: "JavaScript",
     color: "#F7DF1E",
   },
@@ -29,8 +23,6 @@ const REPOS = [
     name: "realtime-chat-app",
     url: `https://github.com/Sankalpgupta0/ConvoHub-Server`,
     description: "Real-time chat with Socket.IO, rooms and presence tracking.",
-    stars: 3,
-    forks: 0,
     language: "TypeScript",
     color: "#3178C6",
   },
@@ -38,36 +30,10 @@ const REPOS = [
     name: "placement-insights",
     url: `https://github.com/orgs/TPC-Portal/repositories`,
     description: "Analytics portal for college placement trends and data.",
-    stars: 1,
-    forks: 0,
     language: "JavaScript",
     color: "#F7DF1E",
   },
 ];
-
-const LANGS = [
-  { name: "TypeScript", pct: 45, color: "#3178C6" },
-  { name: "JavaScript", pct: 30, color: "#F7DF1E" },
-  { name: "Python", pct: 12, color: "#3776AB" },
-  { name: "SQL", pct: 8, color: "#CC2927" },
-  { name: "Other", pct: 5, color: "#333333" },
-];
-
-// Simulated contribution heatmap
-const WEEKS = 26;
-const DAYS = 7;
-
-function fakeActivity(week: number, day: number): number {
-  const seed = (week * 7 + day) * 13 + 7;
-  const v = ((seed * 1664525 + 1013904223) & 0x7fffffff) / 0x7fffffff;
-  if (v < 0.5) return 0;
-  if (v < 0.7) return 1;
-  if (v < 0.85) return 2;
-  if (v < 0.95) return 3;
-  return 4;
-}
-
-const LEVEL_COLORS = ["#1a1a1a", "#164e63", "#0e7490", "#0891b2", "#22d3ee"];
 
 export function GitHub() {
   return (
@@ -101,7 +67,7 @@ export function GitHub() {
           </a>
         </motion.div>
 
-        {/* Contribution heatmap */}
+        {/* Real contribution chart, rendered from public GitHub data */}
         <motion.div
           className="bg-[#111111] border border-[#1a1a1a] rounded-2xl p-6 mb-8"
           initial={{ opacity: 0, y: 20 }}
@@ -110,80 +76,22 @@ export function GitHub() {
           transition={{ duration: 0.5 }}
         >
           <p className="text-xs font-mono text-[#A1A1AA] uppercase tracking-widest mb-4">
-            Contribution Activity
+            Contributions in the last year
           </p>
-          <div className="overflow-x-auto">
-            <div className="flex gap-1 min-w-max">
-              {Array.from({ length: WEEKS }, (_, week) => (
-                <div key={week} className="flex flex-col gap-1">
-                  {Array.from({ length: DAYS }, (_, day) => {
-                    const level = fakeActivity(week, day);
-                    return (
-                      <motion.div
-                        key={day}
-                        className="w-3 h-3 rounded-sm"
-                        style={{ backgroundColor: LEVEL_COLORS[level] }}
-                        initial={{ opacity: 0, scale: 0 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: (week * 7 + day) * 0.001 }}
-                        title={`Level ${level}`}
-                      />
-                    );
-                  })}
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="flex items-center gap-2 mt-3">
-            <span className="text-xs text-[#A1A1AA]">Less</span>
-            {LEVEL_COLORS.map((c, i) => (
-              <div key={i} className="w-3 h-3 rounded-sm" style={{ backgroundColor: c }} />
-            ))}
-            <span className="text-xs text-[#A1A1AA]">More</span>
-          </div>
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="block overflow-x-auto">
+            {/* eslint-disable-next-line @next/next/no-img-element -- external SVG chart */}
+            <img
+              src={`https://ghchart.rshah.org/3B82F6/${GITHUB_USERNAME}`}
+              alt={`GitHub contribution chart for ${GITHUB_USERNAME}`}
+              loading="lazy"
+              className="min-w-[680px] w-full opacity-90 [filter:invert(1)_hue-rotate(180deg)_brightness(0.9)]"
+            />
+          </a>
         </motion.div>
 
-        <div className="grid lg:grid-cols-3 gap-8">
-          {/* Language breakdown */}
-          <motion.div
-            className="bg-[#111111] border border-[#1a1a1a] rounded-2xl p-6"
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <p className="text-xs font-mono text-[#A1A1AA] uppercase tracking-widest mb-5">
-              Most Used Languages
-            </p>
-            {/* Bar */}
-            <div className="flex h-2 rounded-full overflow-hidden mb-5">
-              {LANGS.map((l) => (
-                <motion.div
-                  key={l.name}
-                  style={{ backgroundColor: l.color, width: `${l.pct}%` }}
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${l.pct}%` }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, ease: "easeOut" }}
-                />
-              ))}
-            </div>
-            <div className="space-y-2.5">
-              {LANGS.map((l) => (
-                <div key={l.name} className="flex items-center justify-between text-sm">
-                  <div className="flex items-center gap-2">
-                    <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: l.color }} />
-                    <span className="text-[#A1A1AA]">{l.name}</span>
-                  </div>
-                  <span className="text-white font-mono text-xs">{l.pct}%</span>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
+        <div>
           {/* Repository cards */}
-          <div className="lg:col-span-2 grid sm:grid-cols-2 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {REPOS.map((repo, i) => (
               <motion.a
                 key={repo.name}
@@ -216,18 +124,6 @@ export function GitHub() {
                     <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: repo.color }} />
                     {repo.language}
                   </div>
-                  {repo.stars > 0 && (
-                    <div className="flex items-center gap-1">
-                      <Star size={10} />
-                      {repo.stars}
-                    </div>
-                  )}
-                  {repo.forks > 0 && (
-                    <div className="flex items-center gap-1">
-                      <GitFork size={10} />
-                      {repo.forks}
-                    </div>
-                  )}
                 </div>
               </motion.a>
             ))}

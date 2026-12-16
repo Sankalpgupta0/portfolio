@@ -163,3 +163,62 @@ body {
     padding: 4rem 0;
   }
 }
+
+/* Animated aurora background for the hero */
+@keyframes aurora-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(6%, -4%) scale(1.08); }
+  66%  { transform: translate(-5%, 5%) scale(0.95); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: aurora-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Multi-colour gradient text */
+.hero-gradient-text {
+  background: linear-gradient(110deg, #60A5FA 0%, #A78BFA 45%, #34D399 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: border-rotate 8s ease infinite;
+}
+
+/* Pointer-following glow on cards */
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    500px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spot-color, rgba(59, 130, 246, 0.15)),
+    transparent 45%
+  );
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+/* Gradient border shell */
+.gradient-border {
+  background:
+    linear-gradient(#111111, #111111) padding-box,
+    linear-gradient(135deg, rgba(59,130,246,0.45), rgba(139,92,246,0.25), rgba(255,255,255,0.04)) border-box;
+  border: 1px solid transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob, .hero-gradient-text { animation: none; }
+  html { scroll-behavior: auto; }
+}

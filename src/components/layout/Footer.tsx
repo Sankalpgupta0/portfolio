@@ -1,5 +1,4 @@
 "use client";
-import { motion } from "framer-motion";
 import { Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import { GITHUB_URL, EMAIL, LINKEDIN_URL, NAV_LINKS, RESUME_PATH } from "@/lib/constants";
