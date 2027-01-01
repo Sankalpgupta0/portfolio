@@ -93,7 +93,7 @@ export function Hero() {
               >
                 Full-stack software engineer with ~1.5 years of production experience building
                 REST APIs, databases and web apps with Node.js, TypeScript, Express/NestJS and
-                React. Previously at Nagarro and Koshpal.
+                React. Currently at Nagarro; previously at Koshpal.
               </motion.p>
             </div>
 
@@ -106,7 +106,7 @@ export function Hero() {
               className="flex flex-wrap gap-2"
             >
               <Badge variant="default">B.Tech, LNMIIT</Badge>
-              <Badge variant="default">Ex-Nagarro</Badge>
+              <Badge variant="default">Currently @ Nagarro</Badge>
               <Badge variant="default">80+ production APIs</Badge>
             </motion.div>
 
