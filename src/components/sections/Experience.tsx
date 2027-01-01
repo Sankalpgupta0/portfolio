@@ -78,8 +78,8 @@ export function Experience() {
                 </div>
                 <div className="flex items-center gap-2 text-sm text-[#A1A1AA]">
                   <Calendar size={14} />
-                  <span className="font-mono">Jan 2026 — Sep 2026</span>
-                  <Badge variant="amber">Full-time</Badge>
+                  <span className="font-mono">Jan 2026 — Present</span>
+                  <Badge variant="amber">Current</Badge>
                 </div>
               </div>
 

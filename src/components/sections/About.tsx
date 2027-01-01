@@ -185,8 +185,8 @@ export function About() {
                 At{" "}
                 <span className="text-[#8B5CF6] font-medium">Koshpal</span> I owned a
                 multi-tenant SaaS backend end to end, from architecture and API design to
-                Linux/Docker deployment and production debugging. At{" "}
-                <span className="text-white font-medium">Nagarro</span> I built Python/FastAPI
+                Linux/Docker deployment and production debugging. Now at{" "}
+                <span className="text-white font-medium">Nagarro</span>, I build Python/FastAPI
                 services and SQL/Databricks data pipelines.
               </p>
               <p className="text-[#A1A1AA] leading-relaxed">
